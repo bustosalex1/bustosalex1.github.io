@@ -1,0 +1,26 @@
+---
+title: "3D Printed Hat Hooks"
+pubDate: 2026-12-15
+description: "Hooks."
+image: "./hooks-colorful.webp"
+useImage: true
+imageAlt: "3D render of 3D printed wall hooks"
+tags: ["3D Printing", "CAD", "Headwear"]
+---
+
+import ThreeViewer from "@components/ThreeViewer.svelte";
+import ImageGrid from "@components/ImageGrid.astro";
+import modelSrc from "./hook.glb";
+
+## Design
+
+<ThreeViewer
+    model={modelSrc}
+    caption="Spice shelf 3D model."
+    padding={1.5}
+    client:load
+/>
+
+## Installation
+
+## Wrap-Up

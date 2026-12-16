@@ -6,9 +6,11 @@
     interface Props {
         model: string;
         caption?: string;
+        /** Inset on each side of the grid diameter when the model loads, in scene units. */
+        padding?: number;
     }
 
-    let { model, caption }: Props = $props();
+    let { model, caption, padding }: Props = $props();
 
     // Populated via the `onResetReady` callback from `ThreeScene` once the
     // model loads and the camera is framed. Stays undefined until then, which
@@ -19,7 +21,11 @@
 <figure class="w-full my-0 border border-line hard-shadow overflow-hidden">
     <div class="aspect-video relative bg-secondary-bg">
         <Canvas>
-            <ThreeScene {model} onResetReady={(fn) => (resetView = fn)} />
+            <ThreeScene
+                {model}
+                {padding}
+                onResetReady={(fn) => (resetView = fn)}
+            />
         </Canvas>
     </div>
     <figcaption class="caption-with-control">

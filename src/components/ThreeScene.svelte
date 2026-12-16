@@ -7,6 +7,7 @@
         Sky,
         useGltf,
     } from "@threlte/extras";
+    import { untrack } from "svelte";
     import { MediaQuery } from "svelte/reactivity";
     import {
         ACESFilmicToneMapping,
@@ -26,6 +27,7 @@
 
     interface Props {
         model: string;
+        padding?: number;
         /**
          * Called once the model is loaded and the camera has been framed,
          * passing this component's `resetView` function up to the parent so it
@@ -34,7 +36,7 @@
         onResetReady: (fn: () => void) => void;
     }
 
-    let { model, onResetReady }: Props = $props();
+    let { model, padding = 1, onResetReady }: Props = $props();
 
     const { renderer, camera, invalidate } = useThrelte();
 
@@ -54,7 +56,8 @@
     // scene before things are rendered.
     $effect.pre(() => {
         if ($gltf !== undefined) {
-            setupModel($gltf);
+            const modelPadding = untrack(() => padding);
+            setupModel($gltf, modelPadding);
         }
     });
 
@@ -107,15 +110,14 @@
      * MeshStandardMaterial to the model (which responds to the Sky environment
      * lighting), and adds dark edge outlines.
      */
-    function setupModel(gltf: { scene: Group }) {
+    function setupModel(gltf: { scene: Group }, padding: number) {
         const box = new Box3().setFromObject(gltf.scene);
         const size = new Vector3();
         box.getSize(size);
 
         // Scale the model so its largest horizontal dimension fits within the
         // grid minus the margin, then center on X/Z and flush to Y=0.
-        const margin = 2;
-        const usableSize = gridRadius * 2 - margin;
+        const usableSize = (gridRadius - padding) * 2;
 
         const maxHorizontal = Math.max(size.x, size.z);
         if (maxHorizontal > 0) {
