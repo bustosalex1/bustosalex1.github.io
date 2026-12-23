@@ -6,60 +6,68 @@ html {
     scrollbar-gutter: stable;
 }
 
-@font-face {
-    font-family: "iA Writer Quattro S";
-    src: url("/fonts/ia-writer-quattro/iAWriterQuattroS-Regular.woff2")
-        format("woff2");
-    font-style: normal;
-    font-weight: 400;
-    font-display: swap;
-}
-
-@font-face {
-    font-family: "iA Writer Quattro S";
-    src: url("/fonts/ia-writer-quattro/iAWriterQuattroS-Bold.woff2")
-        format("woff2");
-    font-style: normal;
-    font-weight: 700;
-    font-display: swap;
-}
-
 /*
 * `prose-inline-code:` selector for only selecting inline code (instead of also
 * selecting code blocks) in typography `prose` blocks.
 */
 @custom-variant prose-inline-code (&.prose :where(:not(pre)>code):not(:where([class~="not-prose"] *)));
 
-/* Light theme colors. */
+/* Theme colors follow the OS by default and can be overridden with data-theme. */
 :root {
-    color-scheme: light;
-    --bg-color: oklch(0.9635 0.0045 258.32);
-    --bg-secondary-color: oklch(0.9819 0.0029 264.54);
-    --bg-figure-color: oklch(0.9435 0.0045 258.32);
-    --ink-color: oklch(0.2303 0.0125 264.29);
-    --ink-secondary-color: oklch(0.4236 0.0158 266.54);
-    --ink-tertiary-color: oklch(0.5927 0.0145 266.63);
-    --line-color: oklch(0.75 0.015 266.68);
-    --line-secondary-color: oklch(0.85 0.012 267.35);
-    --primary-color: oklch(63.7% 0.194 31.6);
-    --hard-shadow-color: oklch(0.9 0.005 266);
-    --diagonal-lines-svg: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23cecece' fill-opacity='0.4' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+    color-scheme: light dark;
+    --bg-color: light-dark(
+        oklch(0.9635 0.0045 258.32),
+        oklch(0.1993 0.0068 258.37)
+    );
+    --bg-secondary-color: light-dark(
+        oklch(0.9819 0.0029 264.54),
+        oklch(0.2383 0.0106 260.69)
+    );
+    --bg-figure-color: light-dark(
+        oklch(0.9435 0.0045 258.32),
+        oklch(0.2383 0.0106 260.69)
+    );
+    --ink-color: light-dark(
+        oklch(0.2303 0.0125 264.29),
+        oklch(0.8886 0.0085 271.32)
+    );
+    --ink-secondary-color: light-dark(
+        oklch(0.4236 0.0158 266.54),
+        oklch(0.6992 0.0153 268.44)
+    );
+    --ink-tertiary-color: light-dark(
+        oklch(0.5927 0.0145 266.63),
+        oklch(0.5134 0.015 266.6)
+    );
+    --line-color: light-dark(oklch(0.75 0.015 266.68), oklch(0.32 0.02 268.19));
+    --line-secondary-color: light-dark(
+        oklch(0.85 0.012 267.35),
+        oklch(0.28 0.018 266.41)
+    );
+    --primary-color: light-dark(oklch(63.7% 0.194 31.6), oklch(72% 0.19 31.6));
+    --hard-shadow-color: light-dark(
+        oklch(0.9 0.005 266),
+        oklch(0.18 0.005 266)
+    );
+    /* `light-dark()` only works for colors, so the pattern picks its variant below. */
+    --diagonal-lines-svg-light: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23cecece' fill-opacity='0.4' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+    --diagonal-lines-svg-dark: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23636770' fill-opacity='0.25' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+    --diagonal-lines-svg: var(--diagonal-lines-svg-light);
 }
 
-/* Dark theme colors. */
-[data-theme="dark"] {
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
     color-scheme: dark;
-    --bg-color: oklch(0.1993 0.0068 258.37);
-    --bg-secondary-color: oklch(0.2383 0.0106 260.69);
-    --bg-figure-color: oklch(0.2383 0.0106 260.69);
-    --ink-color: oklch(0.8886 0.0085 271.32);
-    --ink-secondary-color: oklch(0.6992 0.0153 268.44);
-    --ink-tertiary-color: oklch(0.5134 0.015 266.6);
-    --line-color: oklch(0.32 0.02 268.19);
-    --line-secondary-color: oklch(0.28 0.018 266.41);
-    --primary-color: oklch(72% 0.19 31.6);
-    --hard-shadow-color: oklch(0.18 0.005 266);
-    --diagonal-lines-svg: url("data:image/svg+xml,%3Csvg width='6' height='6' viewBox='0 0 6 6' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23636770' fill-opacity='0.25' fill-rule='evenodd'%3E%3Cpath d='M5 0h1L0 6V5zM6 5v1H5z'/%3E%3C/g%3E%3C/svg%3E");
+    --diagonal-lines-svg: var(--diagonal-lines-svg-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        --diagonal-lines-svg: var(--diagonal-lines-svg-dark);
+    }
 }
 
 @theme inline {
@@ -75,7 +83,7 @@ html {
 
     --font-crimson: "Crimson Text", serif;
     --font-mono: "Fira Code", monospace;
-    --font-sans: "iA Writer Quattro S", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "iA Writer Quattro", ui-sans-serif, system-ui, sans-serif;
 }
 
 @utility hard-shadow {
