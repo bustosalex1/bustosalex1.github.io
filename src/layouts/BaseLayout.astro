@@ -15,6 +15,8 @@ import "@fontsource/crimson-text/600.css";
 import "@fontsource/crimson-text/700.css";
 import "@fontsource/fira-code/400.css";
 import "@fontsource/fira-code/600.css";
+import "@fontsource/ia-writer-quattro/400.css";
+import "@fontsource/ia-writer-quattro/700.css";
 interface Props {
     pageTitle: string;
 }
@@ -33,8 +35,14 @@ const { pageTitle } = Astro.props;
         <meta name="description" content="Alex Bustos's personal website." />
         <title>Alex Bustos | {pageTitle}</title>
         <script is:inline>
-            const t = localStorage.getItem("theme");
-            if (t) document.documentElement.setAttribute("data-theme", t);
+            try {
+                const theme = localStorage.getItem("theme");
+                if (theme === "light" || theme === "dark") {
+                    document.documentElement.dataset.theme = theme;
+                }
+            } catch {
+                // CSS follows the system when storage is unavailable.
+            }
         </script>
     </head>
 

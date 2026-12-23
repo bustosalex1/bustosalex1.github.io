@@ -1,3 +1,5 @@
+import { copyFile, mkdir } from "node:fs/promises";
+import { dependencies } from "./package.json" with { type: "json" };
 import { defineConfig } from "astro/config";
 import svelte from "@astrojs/svelte";
 import Icons from "unplugin-icons/vite";
@@ -13,9 +15,28 @@ import sitemap from "@astrojs/sitemap";
 const remarkPlugins = [remarkMath];
 const rehypePlugins = [rehypeKatex, rehypeCaptionImages, rehypeCaptionTables];
 
+const fontLicenses = {
+    name: "font-licenses",
+    hooks: {
+        async "astro:build:done"({ dir }) {
+            for (const name of Object.keys(dependencies)) {
+                if (!name.startsWith("@fontsource/")) continue;
+
+                const family = name.split("/")[1];
+                const destination = new URL(`fonts/${family}/`, dir);
+                await mkdir(destination, { recursive: true });
+                await copyFile(
+                    new URL(import.meta.resolve(`${name}/LICENSE`)),
+                    new URL("LICENSE.txt", destination),
+                );
+            }
+        },
+    },
+};
+
 // https://astro.build/config
 export default defineConfig({
-    integrations: [svelte(), mdx(), sitemap()],
+    integrations: [svelte(), mdx(), sitemap(), fontLicenses],
     site: "https://alexbustos.com",
     markdown: {
         shikiConfig: {
