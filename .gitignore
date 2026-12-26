@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # original photo source files (JPEG raws alongside album WebP outputs)
 src/content/photos/*/src/
+
+# Licensed web fonts restored from GitHub Actions secrets
+/public/fonts/BerkeleyMono-*.woff2

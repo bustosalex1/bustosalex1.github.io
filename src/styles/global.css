@@ -1,6 +1,38 @@
 @import "tailwindcss";
 @plugin '@tailwindcss/typography';
 
+@font-face {
+    font-family: "Berkeley Mono";
+    src: url("/fonts/BerkeleyMono-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Berkeley Mono";
+    src: url("/fonts/BerkeleyMono-Oblique.woff2") format("woff2");
+    font-weight: 400;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Berkeley Mono";
+    src: url("/fonts/BerkeleyMono-Bold.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Berkeley Mono";
+    src: url("/fonts/BerkeleyMono-Bold-Oblique.woff2") format("woff2");
+    font-weight: 700;
+    font-style: italic;
+    font-display: swap;
+}
+
 /* Keep the layout steady when navigating between short and scrolling pages. */
 html {
     scrollbar-gutter: stable;
@@ -82,7 +114,7 @@ html {
     --color-primary: var(--primary-color);
 
     --font-crimson: "Crimson Text", serif;
-    --font-mono: "Fira Code", monospace;
+    --font-mono: "Berkeley Mono", monospace;
     --font-sans: "iA Writer Quattro", ui-sans-serif, system-ui, sans-serif;
 }
 

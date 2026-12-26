@@ -1,31 +1,51 @@
 name: Deploy to GitHub Pages
 
 on:
-    # Trigger the workflow every time you push
     push:
+        branches: [main]
     # Allows you to run this workflow manually from the Actions tab on GitHub.
     workflow_dispatch:
 
-# Allow this job to clone the repo and create a page deployment
-permissions:
-    contents: read
-    pages: write
-    id-token: write
-
 jobs:
     build:
+        if: github.ref == 'refs/heads/main'
+        permissions:
+            contents: read
         runs-on: ubuntu-latest
         steps:
             - name: Checkout your repository using git
-              uses: actions/checkout@v6
+              uses: actions/checkout@v7
               with:
                   lfs: true
+                  persist-credentials: false
+            - name: Restore Berkeley Mono web fonts
+              env:
+                  REGULAR: ${{ secrets.BERKELEY_MONO_REGULAR }}
+                  OBLIQUE: ${{ secrets.BERKELEY_MONO_OBLIQUE }}
+                  BOLD: ${{ secrets.BERKELEY_MONO_BOLD }}
+                  BOLD_OBLIQUE: ${{ secrets.BERKELEY_MONO_BOLD_OBLIQUE }}
+              run: |
+                  mkdir -p public/fonts
+                  restore_font() {
+                      local file="public/fonts/BerkeleyMono-$1.woff2"
+                      printf '%s' "$2" | base64 --decode > "$file"
+                      if [[ $(head -c 4 "$file") != wOF2 ]]; then
+                          echo "::error::Missing or invalid Berkeley Mono $1 secret"
+                          exit 1
+                      fi
+                  }
+                  restore_font Regular "$REGULAR"
+                  restore_font Oblique "$OBLIQUE"
+                  restore_font Bold "$BOLD"
+                  restore_font Bold-Oblique "$BOLD_OBLIQUE"
             - name: Install, build, and upload your site
-              uses: withastro/action@v5
+              uses: withastro/action@v6
 
     deploy:
         needs: build
-        if: github.ref == 'refs/heads/main'
+        permissions:
+            pages: write
+            id-token: write
         runs-on: ubuntu-latest
         environment:
             name: github-pages
@@ -33,4 +53,21 @@ jobs:
         steps:
             - name: Deploy to GitHub Pages
               id: deployment
-              uses: actions/deploy-pages@v4.0.5
+              uses: actions/deploy-pages@v5
+
+    cleanup:
+        needs: [build, deploy]
+        if: always() && needs.build.result == 'success'
+        permissions:
+            actions: write
+        runs-on: ubuntu-latest
+        steps:
+            - name: Delete this run's Pages archive
+              env:
+                  GH_TOKEN: ${{ github.token }}
+              run: |
+                  repo="repos/$GITHUB_REPOSITORY/actions"
+                  id=$(gh api "$repo/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '.artifacts[0].id // empty')
+                  if [[ -n "$id" ]]; then
+                      gh api --method DELETE "$repo/artifacts/$id"
+                  fi

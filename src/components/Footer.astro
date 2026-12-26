@@ -22,14 +22,14 @@ const version = await import.meta.env.WEBSITE_VERSION;
     <div class="grow diagonal-lines border-r border-line"></div>
     <span class="inline-block mx-auto content-center px-4 text-sm text-ink-tertiary whitespace-nowrap">
         Alex's website{" "}
-        <b class="font-mono font-semibold text-ink-secondary">v{version}</b>
+        <b class="font-mono font-bold text-ink-secondary">v{version}</b>
         <span class="hidden md:inline"> on </span>
         <span class="transition-all duration-150 text-ink-secondary hover:text-primary hidden md:inline">
             <a
                 href={`https://github.com/bustosalex1/bustosalex1.github.io/tree/${commitHash}`}
             >
                 <GitBranch class="inline-block align-text-top" />
-                <b class="font-mono font-semibold">{commitHash}</b>
+                <b class="font-mono font-bold">{commitHash}</b>
             </a>
         </span>
     </span>
